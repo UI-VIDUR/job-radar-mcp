@@ -4,11 +4,11 @@
 
 Job Radar is an [MCP](https://modelcontextprotocol.io) server that lets Claude, Cursor, VS Code or any MCP client pull openings directly from the hiring systems companies use: **Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Eightfold and Amazon.jobs**. Ask in plain language and get roles posted in the last few hours, each with proof of where its posting date came from.
 
-> "Find React jobs in Delhi NCR posted in the last 24 hours."
-> "Any new backend roles in Bengaluru at product companies this week?"
-> "Is this Razorpay job link still open?"
+Try asking:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FUI-VIDUR%2Fjob-radar-mcp&project-name=job-radar-mcp&repository-name=job-radar-mcp)
+- *"Find React jobs in Delhi NCR posted in the last 24 hours."*
+- *"Any new backend roles in Bengaluru at product companies this week?"*
+- *"Is this Razorpay job link still open?"*
 
 ## Why
 
@@ -26,7 +26,7 @@ Endpoint:
 https://mcp.vidurtuli.com/job-radar/mcp
 ```
 
-The shared server is free and rate limited (60 tool calls per hour per IP). For heavy use, [deploy your own copy](#self-hosting).
+The hosted server is free to use and rate limited to 60 tool calls per hour per IP.
 
 ### Claude Code
 
@@ -114,7 +114,11 @@ Pull requests that add companies are welcome.
 
 ## Self-hosting
 
-**One click:** use the Deploy with Vercel button above. Your endpoint will be `https://<your-project>.vercel.app/job-radar/mcp`.
+Most people should use the hosted URL above. If you need your own instance, for example with a custom company list:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FUI-VIDUR%2Fjob-radar-mcp&project-name=job-radar-mcp&repository-name=job-radar-mcp)
+
+Your endpoint will be `https://<your-project>.vercel.app/job-radar/mcp`.
 
 **Locally:**
 
@@ -152,4 +156,6 @@ The original `/api/mcp` path also works, for older setups.
 
 ## License
 
-[MIT](LICENSE) · Built by [Vidur Tuli](https://vidurtuli.com)
+[AGPL-3.0](LICENSE) © Vidur Tuli. You can use, modify and self-host Job Radar freely. If you run a modified version as a network service, you must publish your source code under the same license and keep the copyright notice.
+
+Built by [Vidur Tuli](https://vidurtuli.com)
