@@ -11,7 +11,20 @@ export const DEFAULT_TITLE_KEYWORDS = [
 export const DEFAULT_SEARCH_TERMS = ["frontend", "react", "react native"];
 export const DEFAULT_LOCATIONS = ["gurgaon", "gurugram", "noida", "delhi", "ncr", "faridabad", "ghaziabad"];
 
-const DEFAULT_EXCLUDE = /\b(intern|internship|trainee|apprentice|backend|back-end|back end|golang|data engineer|data scientist|sdet|qa|quality|test engineer|manager|director|principal|staff|head of|vp|architect)\b/i;
+const EXCLUDE_WORDS = [
+  "intern", "internship", "trainee", "apprentice", "backend", "back-end", "back end", "golang", "data engineer",
+  "data scientist", "sdet", "qa", "quality", "test engineer", "manager", "director", "principal", "staff", "head of",
+  "vp", "architect",
+];
+const DEFAULT_EXCLUDE = new RegExp(`\\b(${EXCLUDE_WORDS.join("|")})\\b`, "i");
+
+/** Exclusion list for a search: never excludes a word the user is searching for (e.g. "backend", "manager"). */
+export function excludeFor(titleKeywords: string[], includeSeniorTitles = false): RegExp | null {
+  const base = includeSeniorTitles ? ["intern", "internship", "trainee", "apprentice"] : EXCLUDE_WORDS;
+  const wanted = titleKeywords.map((k) => k.toLowerCase());
+  const words = base.filter((w) => !wanted.some((k) => k.includes(w) || w.includes(k)));
+  return words.length ? new RegExp(`\\b(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "i") : null;
+}
 const NATIVE_ONLY = /\b(android|ios|swift|kotlin)\b/i;
 const REMOTE = /\bremote\b/i;
 const INDIA = /[Ii]ndia|INDIA|\bIND?\b/;
@@ -127,9 +140,7 @@ export async function findFreshJobs(q: FreshQuery) {
   }
 
   const preferred = wordsRegex(q.locations?.length ? q.locations : DEFAULT_LOCATIONS);
-  const exclude = q.includeSeniorTitles
-    ? /\b(intern|internship|trainee|apprentice)\b/i
-    : DEFAULT_EXCLUDE;
+  const exclude = excludeFor(q.titleKeywords, q.includeSeniorTitles);
 
   const results = await mapLimit(list, 12, (c) => fetchCompany(c, q.searchTerms));
 
