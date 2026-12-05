@@ -2,6 +2,8 @@
 
 **Fresh jobs straight from company hiring systems, not stale job boards.**
 
+[Product page](https://www.vidurtuli.com/products/job-radar) · Endpoint: `https://mcp.vidurtuli.com/job-radar/mcp`
+
 Job Radar is an [MCP](https://modelcontextprotocol.io) server that lets Claude, Cursor, VS Code or any MCP client pull openings directly from the hiring systems companies use: **Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Eightfold and Amazon.jobs**. Ask in plain language and get roles posted in the last few hours, each with proof of where its posting date came from.
 
 Try asking:
