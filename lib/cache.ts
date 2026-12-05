@@ -1,13 +1,14 @@
 // Small key/value cache with TTL.
-// Uses Upstash Redis (REST) when UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are set,
+// Uses Upstash Redis (REST) when its URL and token are set (see below),
 // so every serverless instance shares it. Otherwise falls back to an in-memory map per instance,
 // which still helps a lot because warm instances are reused between requests.
 
 const memory = new Map<string, { value: string; expires: number }>();
 const MAX_MEMORY_KEYS = 500;
 
-const url = process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+// Accepts Upstash's own variable names, or the KV_* names that Vercel's Upstash integration sets.
+const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 export const sharedCacheEnabled = Boolean(url && token);
 
 async function redis(path: string, init: RequestInit = {}): Promise<any> {

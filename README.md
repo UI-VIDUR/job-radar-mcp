@@ -130,7 +130,7 @@ Optional environment variables (see [`.env.example`](.env.example)):
 
 | Variable | Purpose |
 |---|---|
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Shared cache and rate limit across instances. Without them each instance caches in memory. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Shared cache and rate limit across instances (the `KV_REST_API_*` names from Vercel's Upstash integration also work). Without them each instance caches in memory. |
 | `RATE_LIMIT_PER_HOUR` | Tool calls per IP per hour. `0` disables. Default `60`. |
 | `MCP_KEY` | Makes your deployment private: clients must send `?key=...` or `Authorization: Bearer ...`. |
 | `HOMEPAGE_URL` | Where browsers are redirected when they open the endpoint. |
