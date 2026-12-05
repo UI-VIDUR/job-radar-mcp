@@ -8,7 +8,7 @@ import {
 } from "./jobs";
 
 export const VERSION = "0.2.0";
-export const HOMEPAGE_URL = process.env.HOMEPAGE_URL || "https://www.vidurtuli.com/products/job-radar";
+export const HOMEPAGE_URL = process.env.HOMEPAGE_URL || "https://www.vidurtuli.com/projects/job-radar";
 
 // Tool calls allowed per IP per hour. Protocol messages (initialize, tools/list) are not counted.
 const RATE_LIMIT_PER_HOUR = Number(process.env.RATE_LIMIT_PER_HOUR || 60);
