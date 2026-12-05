@@ -108,38 +108,15 @@ Remote-India roles are always included. A full sweep of every company takes 30 t
   sources: [{ ats: "greenhouse", token: "acme" }] },
 ```
 
-3. Run `npm run verify -- acme` to check the feed answers.
-
-Pull requests that add companies are welcome.
-
-## Self-hosting
-
-Most people should use the hosted URL above. If you need your own instance, for example with a custom company list:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FUI-VIDUR%2Fjob-radar-mcp&project-name=job-radar-mcp&repository-name=job-radar-mcp)
-
-Your endpoint will be `https://<your-project>.vercel.app/job-radar/mcp`.
-
-**Locally:**
+3. Check the feed answers, then open a pull request:
 
 ```bash
-git clone https://github.com/UI-VIDUR/job-radar-mcp
-cd job-radar-mcp
+git clone https://github.com/UI-VIDUR/job-radar-mcp && cd job-radar-mcp
 npm install
-npm run dev
-# endpoint: http://localhost:3000/job-radar/mcp
+npm run verify -- acme
 ```
 
-Optional environment variables (see [`.env.example`](.env.example)):
-
-| Variable | Purpose |
-|---|---|
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Shared cache and rate limit across instances (the `KV_REST_API_*` names from Vercel's Upstash integration also work). Without them each instance caches in memory. |
-| `RATE_LIMIT_PER_HOUR` | Tool calls per IP per hour. `0` disables. Default `60`. |
-| `MCP_KEY` | Makes your deployment private: clients must send `?key=...` or `Authorization: Bearer ...`. |
-| `HOMEPAGE_URL` | Where browsers are redirected when they open the endpoint. |
-
-The original `/api/mcp` path also works, for older setups.
+Pull requests that add companies, fix feeds or support new hiring systems are welcome.
 
 ## How it works
 
